@@ -14,9 +14,16 @@ import hashlib
 import json
 import logging
 import math
+import os
 from pathlib import Path
 
-from dotenv import load_dotenv
+try:
+    from importlib import import_module
+
+    load_dotenv = import_module("dotenv").load_dotenv
+except ImportError:
+    def load_dotenv(*_args, **_kwargs):
+        return False
 
 load_dotenv()  # first, so modules imported below can read values from .env
 
@@ -57,6 +64,16 @@ app.register_blueprint(account_bp)
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/api/health")
+def health():
+    """Read-only readiness endpoint for setup checks and presentation tests."""
+    return jsonify({
+        "status": "ok",
+        "apiKeyConfigured": bool(os.environ.get("GEMINI_API_KEY")),
+        "retrievalIndex": bool(Path(app.config["DATABASE"]).with_name("kb_embeddings.json").exists()),
+    })
 
 
 @app.route("/api/facilities", methods=["POST"])

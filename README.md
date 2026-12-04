@@ -5,10 +5,19 @@ A bilingual (English and Kiswahili) symptom-triage assistant for Kenya. The pati
 ## Run it
 
 ```powershell
+.\setup.ps1
+# If PowerShell blocks local scripts:
+Set-ExecutionPolicy -Scope Process Bypass
+.\setup.ps1
+```
+
+For a manual setup:
+
+```powershell
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env          # then paste your GEMINI_API_KEY into .env
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env      # then paste your GEMINI_API_KEY into .env
 python manage.py index          # one time: builds the reference-note index
 python manage.py check          # optional: confirms everything is in place
 python app.py                   # open http://localhost:5000

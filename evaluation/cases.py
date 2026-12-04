@@ -286,7 +286,7 @@ def validate(cases=None):
     cases = CASES if cases is None else cases
     ids = [c["id"] for c in cases]
     assert len(ids) == len(set(ids)), "duplicate case ids"
-    from regions import REGION_NOTES
+    from ai import REGION_NOTES
 
     pairs = {}
     for c in cases:

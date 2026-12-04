@@ -118,8 +118,7 @@ def _run(args, name, path, results_dir, get_cases):
     load_dotenv()
     sys.path.insert(0, str(HERE.parent))
     import app as appmod
-    import gemini_client
-    import retrieval
+    import ai
 
     rag = not args.no_rag
     if args.mock:
@@ -131,11 +130,11 @@ def _run(args, name, path, results_dir, get_cases):
     else:
         if not os.environ.get("GEMINI_API_KEY"):
             raise SystemExit("GEMINI_API_KEY is not set. Add it to .env, or use --mock for a dry run.")
-        if rag and not retrieval.load_index():
-            raise SystemExit("No reference-note index found. Run `python build_index.py` first, or use --no-rag.")
+        if rag and not ai.load_index():
+            raise SystemExit("No reference-note index found. Run `python manage.py index` first, or use --no-rag.")
         if not rag:
             appmod.retrieve = lambda *a, **k: []
-        model = gemini_client.MODEL
+        model = ai.MODEL
 
     from . import report
 
