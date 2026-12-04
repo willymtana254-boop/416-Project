@@ -19,7 +19,7 @@ class Patient:
                 return rule["say"]
 
         lowered = text.lower()
-        if re.search(r"(how long|when|started|start)", lowered):
+        if re.search(r"(how long|when|started|start|lini|muda gani|ilianza|ulianza|siku ngapi)", lowered):
             duration = self.case.get("duration")
             if duration:
                 return duration
