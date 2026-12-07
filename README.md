@@ -2,7 +2,7 @@
 
 A bilingual (English and Kiswahili) symptom-triage assistant for Kenya. The patient describes their symptoms; the app asks up to three follow-up questions, grounds its answer in 22 reference notes, and returns a severity level (low, medium, high), advice, and nearby facilities. It gives guidance, not a diagnosis, and never names medicines or doses. It works as an installable, partly offline web app.
 
-## Run it
+## Run locally
 
 ```powershell
 .\setup.ps1
@@ -15,13 +15,44 @@ For a manual setup:
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-Copy-Item .env.example .env      # then paste your GEMINI_API_KEY into .env
-python manage.py index          # one time: builds the reference-note index
-python manage.py check          # optional: confirms everything is in place
-python app.py                   # open http://localhost:5000
+Copy-Item .env.example .env       # then paste your GEMINI_API_KEY into .env
+python manage.py index            # one time: builds the reference-note index
+python manage.py check            # optional: confirms everything is in place
+python app.py                     # open http://localhost:5000
 ```
+
+## Run with Docker
+
+Docker runs the application using the production WSGI server Gunicorn and persists the SQLite database in a named volume.
+
+1. Copy the environment template:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+2. Add `GEMINI_API_KEY` to `.env`. Do not commit `.env`.
+
+3. Build and start the application:
+
+```powershell
+docker compose up --build -d
+```
+
+4. Open `http://localhost:5000`.
+
+Useful commands:
+
+```powershell
+docker compose ps
+docker compose logs -f meditech
+docker compose down
+docker compose down -v  # also deletes the saved database volume
+```
+
+The container exposes `/api/health` as a health endpoint. For HTTPS deployments, place a TLS reverse proxy in front of the container and set `SESSION_COOKIE_SECURE=1`.
 
 ## Repository layout
 
@@ -33,7 +64,7 @@ The project at the repository root is the canonical, current application. Run co
 ├── ai.py                  AI prompts, retrieval, and Gemini integration
 ├── accounts.py            Accounts, authentication, and saved assessments
 ├── facilities.py          Nearby health-facility lookup
-├── knowledge_base.py      Reference notes
+├── knowledge_base.py      The 22 reference notes the model is grounded on
 ├── manage.py              Project maintenance commands
 ├── evaluation/            Evaluation harness and test cases
 ├── static/                CSS, JavaScript, fonts, and icons
@@ -55,16 +86,6 @@ The project at the repository root is the canonical, current application. Run co
 | `facilities.py` | Nearby hospitals and clinics from OpenStreetMap | Local fit |
 
 Each of the larger files is split into numbered, labelled sections, so you can follow it top to bottom.
-
-Around them:
-
-| Path | What it is |
-| --- | --- |
-| `manage.py` | One-off jobs: `index` (build the note index), `clinician` (make a clinician account), `check` (is the folder complete?) |
-| `templates/index.html`, `templates/sw.js` | The page and the offline service worker |
-| `static/` | `js/app.js` (chat flow and English/Kiswahili text), `js/account.js` (sign-in and history), `js/pwa.js` (install and offline banners), `css/styles.css`, fonts, icons |
-| `evaluation/` | The 57-case test harness (see `evaluation/README.md`) |
-| `data/` | Created at run time: note index, database, secret key (not in git) |
 
 ## One message, start to finish
 
@@ -101,9 +122,9 @@ Around them:
 ## Testing
 
 ```powershell
-python -m evaluation.selftest                       # 130 checks of the harness, no API key needed
-python -m evaluation.run_eval --mock --name dry     # full pipeline with a stand-in model
-python -m evaluation.run_eval --name real           # the 57 cases against Gemini (needs the key)
+python -m evaluation.selftest                                  # 130 checks of the harness, no API key needed
+python -m evaluation.run_eval --mock --name dry                # full pipeline with a stand-in model
+python -m evaluation.run_eval --name real                     # the 57 cases against Gemini (needs the key)
 ```
 
 ## Five-minute demo
