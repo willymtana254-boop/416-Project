@@ -118,3 +118,6 @@ python -m evaluation.run_eval --name real           # the 57 cases against Gemin
 8. Evaluation: open the report from `evaluation/` and read the under-triage line.
 
 Keep a screen recording of this run in case the internet fails.
+
+## Docker
+See [DOCKER.md](DOCKER.md) for the Docker setup.
