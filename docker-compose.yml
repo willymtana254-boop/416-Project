@@ -1,0 +1,19 @@
+services:
+  meditech:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env                       # GEMINI_API_KEY, and SECRET_KEY for production
+    environment:
+      MEDITECH_DB: /app/data/meditech.db
+      # Plain http (localhost, or a phone on your network): leave at 0 or sign-in cookies are refused.
+      # Behind an HTTPS reverse proxy: set both of these to 1 in .env.
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-0}
+      BEHIND_PROXY: ${BEHIND_PROXY:-0}
+    volumes:
+      - meditech-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  meditech-data:

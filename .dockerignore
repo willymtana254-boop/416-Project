@@ -1,0 +1,24 @@
+# secrets and local state
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.bak
+data/
+evaluation/results/
+
+# tools and history that the running app does not need
+.git/
+.github/
+Dockerfile*
+docker-compose*.yml
+.pytest_cache/
+.coverage
+htmlcov/
+
+# old copies of the project
+meditech-ai-py/
+phase5b/
+t/
+jsd/

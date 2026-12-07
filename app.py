@@ -56,6 +56,12 @@ from facilities import FacilitiesError, find_facilities
 log = logging.getLogger(__name__)
 
 app = Flask(__name__)
+if os.environ.get("BEHIND_PROXY") == "1":
+    # Only when a trusted reverse proxy (HTTPS) is in front: use the visitor's real address and scheme
+    # instead of the proxy's, so login rate limits apply per visitor, not to everyone at once.
+    from werkzeug.middleware.proxy_fix import ProxyFix
+
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 configure(app)                 # sessions, security headers, database path
 init_db(app.config["DATABASE"])  # creates the tables on first run
 app.register_blueprint(account_bp)
