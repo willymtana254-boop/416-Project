@@ -2,8 +2,10 @@ import logging
 import math
 import re
 import time
-
-import requests
+import json
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
 log = logging.getLogger(__name__)
 
@@ -144,24 +146,26 @@ def _overpass(query: str) -> list:
         for url in OVERPASS_URLS:
             if time.time() - started > TIME_BUDGET_S:
                 break
+            request = Request(
+                url,
+                data=urlencode({"data": query}).encode("utf-8"),
+                headers={"User-Agent": USER_AGENT},
+                method="POST",
+            )
             try:
-                res = requests.post(
-                    url,
-                    data={"data": query},
-                    headers={"User-Agent": USER_AGENT},
-                    timeout=REQUEST_TIMEOUT_S,
-                )
-            except requests.RequestException as exc:
+                with urlopen(request, timeout=REQUEST_TIMEOUT_S) as res:
+                    payload = res.read()
+            except HTTPError as exc:
+                last_problem = f"HTTP {exc.code}"
+                log.warning("Overpass %s failed: %s", url, last_problem)
+                continue
+            except (URLError, TimeoutError, OSError) as exc:
                 last_problem = f"{exc.__class__.__name__}"
                 log.warning("Overpass %s failed: %s", url, last_problem)
                 continue
-            if res.status_code != 200:
-                last_problem = f"HTTP {res.status_code}"
-                log.warning("Overpass %s failed: %s", url, last_problem)
-                continue
             try:
-                return res.json().get("elements", [])
-            except ValueError:
+                return json.loads(payload).get("elements", [])
+            except (ValueError, UnicodeDecodeError):
                 last_problem = "invalid JSON"
                 log.warning("Overpass %s returned invalid JSON", url)
     raise FacilitiesError(
