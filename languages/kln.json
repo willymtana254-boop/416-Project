@@ -2,39 +2,55 @@
   "_note": "Fill each value with the correct word or phrase, written with a native speaker. Leave a value empty if unsure; empty entries are ignored. Add up to 20 examples of a patient message and a good reply.",
   "language": "Kalenjin",
   "glossary": {
-    "headache": "",
-    "fever": "",
-    "fatigue": "",
-    "nausea": "",
-    "cough": "",
-    "chest pain": "",
-    "shortness of breath": "",
-    "dizziness": "",
-    "rash": "",
-    "joint pain": "",
-    "vomiting": "",
-    "diarrhoea": "",
-    "stomach pain": "",
-    "pain": "",
-    "blood": "",
-    "child": "",
-    "baby": "",
-    "pregnant": "",
-    "hospital": "",
-    "clinic": "",
-    "emergency": "",
-    "how long?": "",
-    "how severe?": "",
-    "since yesterday": "",
-    "stiff neck": "",
-    "confusion": "",
+    "headache": "koime metit",
+    "fever": "esiot",
+    "fatigue": "ng'etiet",
+    "nausea": "kibuchit",
+    "cough": "lalet",
+    "chest pain": "koime teget",
+    "shortness of breath": "kaguiyet ne nwagi",
+    "dizziness": "welet ab metit",
+    "rash": "buret",
+    "joint pain": "koime tiik",
+    "vomiting": "kung'ung'et",
+    "diarrhoea": "kibireet",
+    "stomach pain": "koime moet",
+    "pain": "ng'wanindo",
+    "blood": "korotik",
+    "child": "lakwet",
+    "baby": "lakwet ne mining",
+    "pregnant": "tinye moet",
+    "hospital": "sipitali",
+    "clinic": "klinik",
+    "emergency": "nebo chokchinet",
+    "how long?": "kasarta ne tian?",
+    "how severe?": "ng'wanindo ne tian?",
+    "since yesterday": "koboch amut",
+    "stiff neck": "katit ne ui",
+    "confusion": "ng'alalet ab metit",
     "weakness on one side of the body": "",
-    "difficulty breathing": ""
+    "difficulty breathing": "kaguiyet ne ui"
   },
   "examples": [
     {
-      "patient": "",
-      "assistant": ""
+      "patient": "Koime metit ak atinye esiot koboch amut.",
+      "assistant": "Pole mising. Kasarta ne tian ne kigoime metit, ak itinye ng'wanindo age tugul kou koime teget anan ko katit ne ui?"
+    },
+    {
+      "patient": "Lakwennyu ne mining ko kung'ung'e ak kobire koboch karon.",
+      "assistant": "Ngot ko kung'ung'e ak kobire lakwet ne mining, ko nyolu iip sipitali ne negit nebo chokchinet si megor bek eng' borto."
+    },
+    {
+      "patient": "Koime teget mising ak kiguiye eng' kimnatet.",
+      "assistant": "Ni ko ng'alek che bo chokchinet. Ui sipitali ne negit nguno-nguno anan icham chi kotoretin iit sipitali."
+    },
+    {
+      "patient": "Atinye moet ak koime moet eng' ng'wony.",
+      "assistant": "Pole. Itinye korotik che bendi anan ko welet ab metit? Ngot ko uu noto, ui klinik nebo chokchinet."
+    },
+    {
+      "patient": "Alale mising eng' kemoi ak atinye ng'etiet.",
+      "assistant": "Kigoite kasarta ne tian lalet? Ngot ko itei wikisiek aeng' anan kobunu korotik, ko nyolu icheng' toretet eng' sipitali."
     }
   ]
 }

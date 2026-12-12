@@ -17,7 +17,7 @@
     "stomach pain": "Tumbo kuluma",
     "pain": "uchungu",
     "blood": "milacho",
-    "child": "",
+    "child": "muhoho",
     "baby": "",
     "pregnant": "Tumbo",
     "hospital": "sipitali",
@@ -28,13 +28,13 @@
     "since yesterday": "hangu jana",
     "stiff neck": "",
     "confusion": "vinakanganya",
-    "weakness on one side of the body": "nasikira uchovu upande muwanga wa mwiri",
+    "weakness on one side of the body": "nasikira uchovu upande mumwenga wa mwiri",
     "difficulty breathing": "ugumu wa kusoha"
   },
   "examples": [
     {
-      "patient": "",
-      "assistant": ""
+      "patient": "mukongo",
+      "assistant": "musaidizi"
     }
   ]
 }
